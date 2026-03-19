@@ -8,7 +8,7 @@
 
 <style>
   body {
-    background: linear-gradient(135deg, #4facfe, #d400fe);
+    background: linear-gradient(135deg, #667eea, #764ba2);
     height: 100vh;
     display: flex;
     align-items: center;
@@ -16,21 +16,27 @@
   }
 
   .card-custom {
-    width: 400px;
-    border-radius: 15px;
-    padding: 25px;
-    background: white;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 420px;
+    border-radius: 20px;
+    padding: 30px;
+    background: #ffffff;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
   }
 
   h2 {
     text-align: center;
     margin-bottom: 20px;
+    font-weight: bold;
+  }
+
+  input {
+    border-radius: 10px !important;
   }
 
   #add {
     width: 100%;
     margin-top: 10px;
+    border-radius: 10px;
     font-weight: bold;
     transition: 0.3s;
   }
@@ -40,13 +46,18 @@
   }
 
   li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    border-radius: 10px !important;
+    margin-top: 8px;
+    transition: 0.3s;
   }
 
   li:hover {
-    background: #f1f3f5;
+    background: #f8f9fa;
+    transform: translateX(5px);
+  }
+
+  .btn-danger {
+    border-radius: 8px;
   }
 
   .fade-in {
@@ -57,16 +68,20 @@
     from {opacity: 0; transform: translateY(10px);}
     to {opacity: 1; transform: translateY(0);}
   }
+
+  .icon-btn {
+    font-size: 14px;
+  }
 </style>
 
 </head>
 <body>
 
 <div class="card-custom">
-  <h2>📝 Lista de Tarefas</h2>
+  <h2>📝 Minhas Tarefas</h2>
 
   <input type="text" id="tarefa" class="form-control" placeholder="Digite uma tarefa...">
-  <button id="add" class="btn btn-primary">Adicionar</button>
+  <button id="add" class="btn btn-primary">➕ Adicionar</button>
 
   <div id="msg" class="mt-3"></div>
 
@@ -85,21 +100,21 @@
     }
 
     const li = document.createElement("li");
-    li.className = "list-group-item fade-in";
+    li.className = "list-group-item d-flex justify-content-between align-items-center fade-in";
 
-    const span = document.createElement("span");
-    span.innerText = valor;
+    const texto = document.createElement("span");
+    texto.innerText = valor;
 
-    const btn = document.createElement("button");
-    btn.innerText = "❌";
-    btn.className = "btn btn-sm btn-danger";
+    const btnRemover = document.createElement("button");
+    btnRemover.innerText = "❌";
+    btnRemover.className = "btn btn-danger btn-sm icon-btn";
 
-    btn.addEventListener("click", () => {
+    btnRemover.addEventListener("click", () => {
       li.remove();
     });
 
-    li.appendChild(span);
-    li.appendChild(btn);
+    li.appendChild(texto);
+    li.appendChild(btnRemover);
 
     document.getElementById("lista").appendChild(li);
 
